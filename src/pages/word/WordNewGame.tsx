@@ -44,11 +44,10 @@ const WordNewGame = () => {
     setFindWord({ word, definition, loading: false });
 
     console.log("findWordDefintion - definition", definition);
-    await updateWordInfo(word, {
-      definition: definition?.meanings,
-      partOfSpeech: "noun",
-      example: "I ate an apple for lunch.",
-    });
+    if (definition?.meanings) {
+      // 단어 정보 페이지(WordInfoGame)가 word_info.meanings 를 읽으므로 같은 모양으로 저장
+      await updateWordInfo(word, { meanings: definition.meanings });
+    }
 
     setOpen(true);
   };
