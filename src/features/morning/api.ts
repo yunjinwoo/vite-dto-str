@@ -50,10 +50,21 @@ export const useLatestEntry = () =>
   useQuery({ queryKey: ["morning", "latest"], queryFn: fetchLatest });
 
 export const useEntry = (date: string) =>
-  useQuery({ queryKey: ["morning", "date", date], queryFn: () => fetchByDate(date) });
+  useQuery({ queryKey: ["morning", "date", date], queryFn: () => fetchByDate(date), enabled: !!date });
 
 export const useEntriesInRange = (from: string, to: string) =>
   useQuery({ queryKey: ["morning", "range", from, to], queryFn: () => fetchRange(from, to) });
 
 export const useAllEntries = () =>
   useQuery({ queryKey: ["morning", "all"], queryFn: fetchAll });
+
+/** 로그인한 편집자만 저장할 수 있어요 (Supabase RLS 정책: morning_editors 에 있는 계정). */
+export async function saveEntry(entry: Record<string, unknown>): Promise<string> {
+  const { data, error } = await supabase
+    .from(TABLE)
+    .upsert(entry, { onConflict: "entry_date" })
+    .select("entry_date")
+    .single();
+  if (error) throw error;
+  return (data as { entry_date: string }).entry_date;
+}
