@@ -7,6 +7,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import WordGameRoutes from "./pages/word";
+import MorningRoutes from "@pages/morning";
 import GptComponents from "@pages/gpt";
 import Community from "@pages/gpt/community";
 import Dashboard from "@pages";
@@ -37,6 +38,12 @@ const router = createBrowserRouter([
     errorElement: <ErrorBoundary />
   },
   {
+    path: "/morning/*",
+    element: <MorningRoutes />,
+    errorElement: <ErrorBoundary />
+  },
+  {
+    // 단어 게임: 메뉴에서는 뺐지만 주소로는 계속 열려요.
     path: "/word/*",
     element: <WordGameRoutes />,
     errorElement: <ErrorBoundary />
