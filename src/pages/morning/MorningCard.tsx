@@ -1,6 +1,7 @@
 import { Box, Chip, Divider, Paper, Stack, Typography } from "@mui/material";
 import { formatLong } from "@features/morning/date";
 import { MorningEntry } from "@features/morning/types";
+import FavoriteButton from "./FavoriteButton";
 
 const serif = '"Georgia", "Times New Roman", "Nanum Myeongjo", serif';
 
@@ -17,7 +18,7 @@ function Section({ icon, label, children }: { icon: string; label: string; child
   );
 }
 
-export default function MorningCard({ entry }: { entry: MorningEntry }) {
+export default function MorningCard({ entry, hideFavorite = false }: { entry: MorningEntry; hideFavorite?: boolean }) {
   return (
     <Paper sx={{ p: { xs: 2.5, sm: 4 }, borderRadius: 3 }} elevation={1}>
       <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 2 }}>
@@ -30,6 +31,8 @@ export default function MorningCard({ entry }: { entry: MorningEntry }) {
           color={entry.kind === "poem" ? "secondary" : "primary"}
           variant="outlined"
         />
+        <Box sx={{ flexGrow: 1 }} />
+        {!hideFavorite && <FavoriteButton date={entry.entry_date} />}
       </Stack>
 
       <Typography

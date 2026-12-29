@@ -6,11 +6,13 @@ import Day from "./Day";
 import Today from "./Today";
 import Week from "./Week";
 import Save from "./Save";
+import Favorites from "./Favorites";
 
 const TABS = [
   { value: "/morning", label: "오늘" },
   { value: "/morning/archive", label: "지난 기록" },
   { value: "/morning/week", label: "주간 복습" },
+  { value: "/morning/favorites", label: "즐겨찾기" },
   { value: "/morning/save", label: "저장" },
 ];
 
@@ -30,6 +32,7 @@ const MorningRoutes = () => {
         <Route index element={<Today />} />
         <Route path="archive" element={<Archive />} />
         <Route path="week" element={<Week />} />
+        <Route path="favorites" element={<Favorites />} />
         <Route path="save" element={<Save />} />
         <Route path="day/:date" element={<Day />} />
       </Routes>
