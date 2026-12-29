@@ -234,7 +234,7 @@ function Editor() {
           <Typography variant="subtitle1" sx={{ fontWeight: 600, mb: 1 }}>
             3. 미리 보기
           </Typography>
-          <MorningCard entry={preview} />
+          <MorningCard entry={preview} hideFavorite />
         </Box>
       )}
 
