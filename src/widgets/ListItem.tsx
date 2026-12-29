@@ -1,4 +1,4 @@
-import { AlignHorizontalLeftOutlined, AlignVerticalTopOutlined, ArrowDropDownCircleOutlined, BorderOuter } from "@mui/icons-material";
+import { AlignHorizontalLeftOutlined, AlignVerticalTopOutlined, BorderOuter, WbTwilight } from "@mui/icons-material";
 import AssignmentIcon from "@mui/icons-material/Assignment";
 import BarChartIcon from "@mui/icons-material/BarChart";
 import DashboardIcon from "@mui/icons-material/Dashboard";
@@ -53,11 +53,11 @@ export const MainListItems = () => {
         </ListItemIcon>
         <ListItemText primary="sudoku" />
       </ListItemButton>
-      <ListItemButton onClick={() => navigate("/word")}>
+      <ListItemButton onClick={() => navigate("/morning")}>
         <ListItemIcon>
-          <ArrowDropDownCircleOutlined />
+          <WbTwilight />
         </ListItemIcon>
-        <ListItemText primary="word" />
+        <ListItemText primary="아침 훈련" />
       </ListItemButton>
       <ListItemButton onClick={() => navigate("/gantt")}>
         <ListItemIcon>
@@ -69,7 +69,7 @@ export const MainListItems = () => {
         <ListItemIcon>
           <AlignVerticalTopOutlined />
         </ListItemIcon>
-        <ListItemText primary="word" />
+        <ListItemText primary="gantt (frappe)" />
       </ListItemButton>
     </React.Fragment>
   );
